@@ -130,5 +130,6 @@ public class Conta implements Titular {
 
     private String normalizeCpf(String cpf) {
     return cpf.replaceAll("\\D", "");
-    }  
+    }
+
 }

@@ -6,6 +6,7 @@ import model.Conta;
 
 public class Menu {
     Scanner scanner = new Scanner(System.in);
+    private Conta account;
 
     public void iniciar() {
         System.out.println("Bem-vindo ao sistema bancário Java!");
@@ -15,13 +16,14 @@ public class Menu {
             System.out.println("2. Logar na Conta");
             System.out.println("3. Sair");
             int option = requestOption("Digite o número da opção desejada: ", 3);
+
             switch (option) {
                 case 1:
                     createAccount();
                     clearConsole();
                     break;
                 case 2:
-                    // logarConta();
+                    loginAccount();
                     break;
                 case 3:
                     System.out.println("Obrigado por usar o sistema bancário Java. Até logo!");
@@ -37,6 +39,7 @@ public class Menu {
         String cpf = readCpf("Digite o CPF do titular da conta:");
         System.out.println("Deseja depositar um valor inicial? (s/n)");
         char depositOption = scanner.next().trim().toLowerCase().charAt(0);
+        scanner.nextLine(); // Consumir a nova linha após ler o char
         double balance;
         if (depositOption == 's') {
             balance = readDouble("Insira o valor do deposito: ");
@@ -45,9 +48,25 @@ public class Menu {
             balance = 0.0;
         }
 
-        Conta account = new Conta(name, cpf, balance);
+        account = new Conta(name, cpf, balance);
         System.out.println("Conta criada com sucesso!");
-        account.accountInformation();
+        System.out.println(account.accountInformation());
+    }
+
+    public void loginAccount() {
+        if (account == null) {
+            System.out.println("Nenhuma conta cadastrada. Por favor, crie uma conta primeiro.");
+            return;
+        }
+
+        String cpf = readCpf("Digite o CPF para logar na conta:");
+        if (!cpf.equals(account.getCpf())) {
+            System.out.println("CPF não encontrado. Por favor, tente novamente.");
+            return;
+        }
+
+        System.out.println("Login bem-sucedido!");
+        // Aqui você pode adicionar opções para operações na conta
     }
 
     private String readName(String message) {
@@ -141,23 +160,21 @@ public class Menu {
         return formattedName.toString().trim();
     }
 
-    
     private void clearConsole() {
 
-    try {
+        try {
 
-        Thread.sleep(4000);
+            Thread.sleep(4000);
 
-    } catch (InterruptedException e) {
+        } catch (InterruptedException e) {
 
-        System.out.println(
-                "Erro ao aguardar."
-        );
-    }
+            System.out.println(
+                    "Erro ao aguardar.");
+        }
 
-    for (int i = 0; i < 50; i++) {
-        System.out.println();
-    }
+        for (int i = 0; i < 50; i++) {
+            System.out.println();
+        }
     }
 
 }

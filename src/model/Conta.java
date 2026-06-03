@@ -163,6 +163,16 @@ public class Conta implements Titular {
         return usedSpecialLimit > 0;
     }
 
+    public void paybill(double amount) {
+
+        if (amount <= 0) {
+            throw new IllegalArgumentException(
+                    "O valor da conta a pagar deve ser positivo.");
+        }
+
+        withdraw(amount);
+    }
+
     public String accountInformation() {
 
         return String.format(
